@@ -3,153 +3,266 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Currículo - Gabriel Bürger Roza</title>
+  <title>Currículo — Gabriel Bürger Roza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #1d2939;
-      --muted: #526174;
-      --accent: #174a72;
-      --line: #d8e0e8;
+      --bg-page: #e2e8f0;
       --paper: #ffffff;
-      --background: #eef2f6;
+      --sidebar-bg: #0f172a;
+      --sidebar-text: #f8fafc;
+      --sidebar-muted: #94a3b8;
+      --primary: #0284c7;
+      --primary-glow: rgba(2, 132, 199, 0.15);
+      --accent: #f59e0b;
+      --ink: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --card-bg: #f8fafc;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    /* Esconde o título/link do repositório gerado pelo GitHub Pages */
-    .markdown-body > h1:first-child,
+    /* Oculta qualquer cabeçalho automático caso hospedado no GitHub Pages como README */
+    .markdown-body > h1:first-of-type,
     header.page-header,
-    .container-lg > h1:first-child {
+    h1 a[href*="github.io"] {
       display: none !important;
     }
 
     body {
-      margin: 0;
-      padding: 32px 16px;
-      background: var(--background);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
       color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.5;
+      line-height: 1.6;
+      padding: 32px 16px;
+      -webkit-font-smoothing: antialiased;
     }
-    .resume {
-      width: min(850px, 100%);
-      margin: 0 auto;
-      padding: 48px 56px;
-      background: var(--paper);
-      box-shadow: 0 8px 30px rgba(20, 40, 60, .10);
-    }
-    header {
-      padding-bottom: 22px;
-      border-bottom: 3px solid var(--accent);
-    }
-    h1 {
-      margin: 0 0 12px;
-      color: var(--accent);
-      font-size: 30px;
-      letter-spacing: .3px;
-    }
-    .contact {
+
+    /* Barra de ferramentas superior */
+    .toolbar {
+      max-width: 920px;
+      margin: 0 auto 16px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px 20px;
-      color: var(--muted);
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .btn-print {
+      background: var(--sidebar-bg);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Estrutura Principal em 2 Colunas */
+    .resume {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 14px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Coluna Esquerda (Sidebar Escura) */
+    .sidebar {
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      padding: 40px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      position: relative;
+    }
+
+    .sidebar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .monogram {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), #0369a1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fff;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+    }
+
+    .sidebar h1 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.4px;
+    }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 6px;
+      line-height: 1.4;
+    }
+
+    .side-section h3 {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--sidebar-muted);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       font-size: 13px;
     }
-    .contact span { overflow-wrap: anywhere; }
-    section { margin-top: 25px; }
-    h2 {
-      margin: 0 0 12px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid var(--line);
-      color: var(--accent);
+
+    .contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #e2e8f0;
+    }
+
+    .contact-list a {
+      color: #e2e8f0;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-list a:hover {
+      color: #38bdf8;
+      text-decoration: underline;
+    }
+
+    .contact-list svg {
+      width: 16px;
+      height: 16px;
+      fill: #38bdf8;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .highlight-box {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 12.5px;
+      color: #fde68a;
+    }
+
+    /* Coluna Direita (Conteúdo Principal) */
+    .main-content {
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 15px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1.1px;
+      letter-spacing: 1px;
+      color: var(--sidebar-bg);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
     }
-    p { margin: 0 0 9px; }
-    .entry { margin-bottom: 13px; }
-    .entry-title {
-      margin-bottom: 3px;
-      font-weight: 700;
-    }
-    .subtle { color: var(--muted); }
-    ul {
-      margin: 6px 0 0;
-      padding-left: 19px;
-    }
-    li { margin: 0 0 6px; }
-    .award-list { columns: 1; }
-    @media (max-width: 600px) {
-      body { padding: 0; background: white; }
-      .resume { padding: 30px 22px; box-shadow: none; }
-      h1 { font-size: 25px; }
-    }
-    @media print {
-      body { padding: 0; background: white; }
-      .resume {
-        width: 100%;
-        margin: 0;
-        padding: 18mm 17mm;
-        box-shadow: none;
-      }
-      @page { size: A4; margin: 0; }
-    }
-  </style>
-</head>
-<body>
-  <main class="resume">
-    <header>
-      <h1>Gabriel Bürger Roza</h1>
-      <div class="contact">
-        <span>Rua Rio de Janeiro 57, Capitais</span>
-        <span>burgergabriel83@gmail.com</span>
-        <span>47 98724-1329</span>
-      </div>
-    </header>
 
-    <section>
-      <h2>Perfil</h2>
-      <p>Atualmente curso o Ensino Médio no Colégio Salesiano São Paulo (Ascurra, SC) enquanto me especializo na área técnica como aprendiz de Instalações Elétricas Industriais pelo SENAI.</p>
-    </section>
+    .section-title svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--primary);
+    }
 
-    <section>
-      <h2>Formação</h2>
-      <div class="entry">
-        <p class="entry-title">Ensino médio — 2026 a 2028 (previsão)</p>
-      </div>
-      <div class="entry">
-        <p>Atividades de plantas de projetos elétricos profissionais.</p>
-      </div>
-      <div class="entry">
-        <p class="entry-title">Cursos</p>
-        <ul>
-          <li>Curso profissionalizante Iniciação Profissional nível III (Senai)</li>
-          <li>IA na prática (SCTEC)</li>
-          <li>Informática Básica (Senai)</li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Experiências Profissionais</h2>
-      <div class="entry">
-        <p class="entry-title">Metisa (2026)</p>
-        <p><strong>Descrição:</strong> Contratado para aprender ensino industrial pelo Senai</p>
-        <p><strong>Cargo:</strong> Jovem Aprendiz</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Premiações</h2>
-      <ul class="award-list">
-        <li>3º Lugar JESTI de Handebol Masculino Sub 13 (2023)</li>
-        <li>2º Lugar JESTI de Handebol Masculino Sub 13 (2024)</li>
-        <li>3º Lugar JESTI de Basquete Masculino Sub 14 (2025)</li>
-        <li>2º Lugar JESTI de Handebol Masculino Sub 14 (2025)</li>
-        <li>3º Lugar JESC de Basquete Masculino Sub 17 (2026)</li>
-        <li>3º Lugar JESC de Handebol Masculino Sub 17 (2026)</li>
-      </ul>
-    </section>
-  </main>
-</body>
-</html>
+    .profile-text {
+      font-size: 14.
