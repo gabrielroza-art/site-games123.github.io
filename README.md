@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -12,7 +13,16 @@
       --paper: #ffffff;
       --background: #eef2f6;
     }
+
     * { box-sizing: border-box; }
+
+    /* Esconde o título/link do repositório gerado pelo GitHub Pages */
+    .markdown-body > h1:first-child,
+    header.page-header,
+    .container-lg > h1:first-child {
+      display: none !important;
+    }
+
     body {
       margin: 0;
       padding: 32px 16px;
